@@ -14,6 +14,9 @@ ScholarPages
 
 <p align="center">A Modern, Responsive and Customizable Academic Personal Homepage Template</p>
 
+<p align="center">
+  <a href="https://www.mubuky.com/ScholarPages/" target="_blank">🌐 View Live Demo</a>
+</p>
 
 ## ✨ Highlights
 
@@ -176,26 +179,6 @@ See [Jekyll installation guide](https://jekyllrb.com/docs/installation/#requirem
 - [Theme Customization Guide](docs/THEME_CUSTOMIZATION.md) - Detailed guide on customizing colors and styles
 - [Jekyll Documentation](https://jekyllrb.com/docs/)
 - [Markdown Guide](https://www.markdownguide.org/)
-
-## 🎯 Features
-
-### Enhanced Styling
-- Simplified and modern footer design
-- Improved page spacing and layout
-- Custom color themes with smooth transitions
-- Better code highlighting styles
-
-### Academic Features
-- Automatic Google Scholar citation updates
-- Paper citation display
-- Google Analytics integration
-- SEO optimization
-
-### Customization Options
-- Configurable theme colors
-- Customizable footer content
-- Flexible layout options
-- Easy content management
 
 ## 📝 License
 

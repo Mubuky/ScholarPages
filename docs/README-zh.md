@@ -14,6 +14,9 @@ ScholarPages
 
 <p align="center">现代化、响应式、可自定义的学术个人主页模板</p>
 
+<p align="center">
+  <a href="https://www.mubuky.com/ScholarPages/" target="_blank">🌐 在线演示</a>
+</p>
 
 ## ✨ 特色亮点
 
@@ -176,26 +179,6 @@ footer:
 - [主题自定义指南](THEME_CUSTOMIZATION.md) - 详细的颜色和样式自定义指南
 - [Jekyll 文档](https://jekyllrb.com/docs/)
 - [Markdown 指南](https://www.markdownguide.org/)
-
-## 🎯 功能特性
-
-### 增强的样式
-- 简化现代的页脚设计
-- 改进的页面间距和布局
-- 带平滑过渡的自定义颜色主题
-- 更好的代码高亮样式
-
-### 学术功能
-- 自动更新谷歌学术引用
-- 论文引用数展示
-- 谷歌分析集成
-- SEO 优化
-
-### 自定义选项
-- 可配置的主题颜色
-- 可自定义的页脚内容
-- 灵活的布局选项
-- 简便的内容管理
 
 ## 📝 许可证
 
