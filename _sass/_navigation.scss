@@ -177,6 +177,11 @@
   min-width: 250px;
   background: $background-color;
 
+  @include breakpoint(max-width $small) {
+    width: 100%;
+    min-width: 0;
+  }
+
   a {
     display: block;
     margin: 0 1rem;

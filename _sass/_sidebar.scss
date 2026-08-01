@@ -69,6 +69,9 @@
    Author profile and links
    ========================================================================== */
 .profile_box{
+  width: 100%;
+  min-width: 0;
+
   @include breakpoint($large) {
     display: block;
   }
@@ -107,7 +110,7 @@
   display: table-cell;
   vertical-align: top;
   padding-left: 10px;
-  min-width: 120px;
+  min-width: 0;
   // padding-right: 25px;
   line-height: 1;
 
@@ -153,6 +156,8 @@
   z-index: 10;
   position: relative;
   margin-left: auto;
+  min-width: 0;
+  flex: 0 1 auto;
   cursor: pointer;
 
   li:last-child {
@@ -254,6 +259,7 @@
 }
 
 .author__urls_sm{
+  max-width: 100%;
   padding: .25em;
   font-size: 1.75em;
   display: block;
