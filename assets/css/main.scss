@@ -26,6 +26,7 @@
 @import "masthead";
 @import "navigation";
 @import "footer";
+@import "site-footer";
 @import "syntax";
 
 @import "forms";
@@ -55,24 +56,6 @@ h1:before, .anchor:before {
 /* ========================================================================
    Theme Customization Styles
    ======================================================================== */
-
-/* Footer height adjustment style overrides */
-.page__footer {
-    margin-top: 1.5em !important;
-    padding: 0.6em 0 !important;
-    position: static !important;
-    bottom: auto !important;
-}
-
-.page__footer footer {
-    margin-top: 0 !important;
-    padding: 0 1em 0.8em !important;
-}
-
-.page__footer-follow li {
-    padding-top: 3px !important;
-    padding-bottom: 3px !important;
-}
 
 /* Link hover effect - configurable via $theme-link-hover-color */
 a {

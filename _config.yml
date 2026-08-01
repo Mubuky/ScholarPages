@@ -65,6 +65,15 @@ author:
 # Footer Configuration
 # Configure the footer display with customizable options
 footer:
+  # Immersive footer hero (remove background_image for a gradient-only footer)
+  background_image  : "images/footer/earth-horizon.webp"
+  background_width  : 3071
+  background_height : 793
+  eyebrow           : "Keep exploring"
+  title             : "Curiosity connects ideas, people, and possibilities."
+  cta_label         : "Get in touch"
+  cta_url           :  # defaults to author.email
+  show_last_updated : true
   # ICP number (for Chinese websites, leave empty if not needed)
   icp_number       :  # e.g., "京ICP备2025123456号-1"
   # Custom footer text (optional)

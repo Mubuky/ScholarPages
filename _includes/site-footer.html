@@ -1,0 +1,41 @@
+{% assign footer = site.footer %}
+{% if footer.cta_url %}
+  {% assign footer_cta_url = footer.cta_url %}
+{% elsif site.author.email %}
+  {% assign footer_cta_url = "mailto:" | append: site.author.email %}
+{% endif %}
+
+<div class="page__footer">
+  {% if footer.background_image %}
+  <div class="site-footer__media" aria-hidden="true">
+    <img
+      src="{{ footer.background_image | relative_url }}"
+      alt=""
+      width="{{ footer.background_width | default: 3071 }}"
+      height="{{ footer.background_height | default: 793 }}"
+      loading="lazy"
+      decoding="async"
+    >
+  </div>
+  {% endif %}
+
+  <footer class="site-footer">
+    <div class="site-footer__hero">
+      {% if footer.eyebrow %}<p class="site-footer__eyebrow">{{ footer.eyebrow }}</p>{% endif %}
+      {% if footer.title %}<h2 class="site-footer__title">{{ footer.title }}</h2>{% endif %}
+      {% if footer_cta_url and footer.cta_label %}
+      <a class="site-footer__cta" href="{{ footer_cta_url }}">
+        {{ footer.cta_label }} <span aria-hidden="true">&#8599;</span>
+      </a>
+      {% endif %}
+    </div>
+
+    <div class="site-footer__meta">
+      <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}. {% if footer.custom_text %}{{ footer.custom_text }}{% else %}Powered by <a href="https://github.com/Mubuky/ScholarPages" target="_blank" rel="noopener noreferrer">ScholarPages</a>.{% endif %}</p>
+      <p>
+        {% if footer.show_last_updated != false %}Last updated: <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: "%B %-d, %Y" }}</time>.<br>{% endif %}
+        {% if footer.icp_number %}<a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">{{ footer.icp_number }}</a> &middot; {% endif %}<span>All rights reserved.</span>
+      </p>
+    </div>
+  </footer>
+</div>

@@ -27,19 +27,7 @@ layout: compress
       </article>
     </div>
 
-    <div class="page__footer">
-      <footer>
-        <div class="page__footer-copyright">
-          <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}. All rights reserved.</p>
-          {% if site.footer.icp_number %}
-          <p><a href="https://beian.miit.gov.cn" target="_blank">{{ site.footer.icp_number }}</a></p>
-          {% endif %}
-          {% if site.footer.custom_text %}
-          <p>{{ site.footer.custom_text }}</p>
-          {% endif %}
-        </div>
-      </footer>
-    </div>
+    {% include site-footer.html %}
 
     {% include scripts.html %}
 
