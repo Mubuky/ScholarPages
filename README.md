@@ -26,9 +26,12 @@ ScholarPages is an enhanced academic homepage template with beautiful styling an
 - 🔄 **Automatic Google Scholar Updates**: Automatically update your citations using Google Scholar crawler and GitHub Actions
 - 📊 **Google Analytics Support**: Track your homepage traffic with simple configuration
 - 📱 **Fully Responsive**: Automatically adjusts for different screen sizes and viewports
-- 🎯 **Clean & Modern Design**: Beautiful and simple design perfect for academic personal homepages
+- 🗂️ **Structured Publications**: Manage papers in YAML with topic filters, leading-paper highlights, and compact two-point summaries
+- 👥 **Adaptive Author Lists**: Long author lists collapse after one line and expand smoothly without layout jumps
+- 📰 **Compact News Feed**: Date badges and an accessible animated disclosure keep long timelines tidy
+- 🎯 **Clean & Modern Design**: Lazy-loaded media, WebP-ready examples, and accessible reduced-motion fallbacks
 - 🔍 **SEO Optimized**: Search Engine Optimization helps search engines find and rank your content
-- 🌐 **Configurable Footer**: Support for ICP filing number and custom footer text
+- 🌐 **Immersive Footer**: Configurable imagery, glass CTA, automatic update date, and optional ICP filing number
 
 ## 🎨 Theme Customization
 
@@ -40,9 +43,9 @@ ScholarPages comes with enhanced styling that you can easily customize:
 - **Code Highlight**: Custom background and text colors for inline code (default: deep blue #03228d)
 
 ### Footer Configuration
-- Optional ICP filing number (for Chinese websites)
-- Custom footer text
-- Clean and compact design
+- Configurable background, headline, and contact CTA
+- Automatic last-updated date
+- Optional ICP filing number and custom footer text
 
 ### How to Customize
 
@@ -58,8 +61,13 @@ $theme-code-highlight-text  : #fff;              // code text color
 Configure footer in `_config.yml`:
 ```yaml
 footer:
-  icp_number       : "your-icp-number"  # optional, for Chinese websites
-  custom_text      : "your custom text" # optional
+  background_image  : "images/footer/earth-horizon.webp"
+  eyebrow           : "Keep exploring"
+  title             : "Your footer statement"
+  cta_label         : "Get in touch"
+  show_last_updated : true
+  icp_number        : "" # optional, for Chinese websites
+  custom_text       : "" # optional
 ```
 
 For detailed customization guide, see [docs/THEME_CUSTOMIZATION.md](docs/THEME_CUSTOMIZATION.md).
@@ -112,7 +120,7 @@ baidu_site_verification  : ""
 author:
   name             : "Your Name"
   avatar           : "images/profile.png"
-  bio              : "Your University"
+  bio              : "Your Position, Your Institution"
   location         : "City, Country"
   employer         : ""
   googlescholar    : "https://scholar.google.com/citations?user=YOUR_ID"
@@ -123,16 +131,27 @@ author:
 
 # Footer Configuration
 footer:
-  icp_number       : ""  # for Chinese websites
-  custom_text      : ""  # optional custom footer text
+  background_image  : "images/footer/earth-horizon.webp"
+  title             : "Your footer statement"
+  cta_label         : "Get in touch"
+  show_last_updated : true
+  icp_number        : ""  # optional, for Chinese websites
+  custom_text       : ""  # optional custom footer text
+
+# News Configuration
+news:
+  visible_items     : 3
 ```
 
 ### 5. Add Your Content
 
-Edit `_pages/about.md` to add your homepage content:
-- You can use HTML + Markdown syntax
-- Use `<span class='show_paper_citations' data='PAPER_ID'></span>` to display paper citations
-  - Get PAPER_ID from Google Scholar: click on a paper and find `citation_for_view=XXXX`
+Homepage content is split into focused files:
+
+- Edit `_pages/includes/intro.md`, `honor.md`, and `others.md` for narrative sections.
+- Edit `_data/news.yml` for dated news items. The newest items should come first.
+- Edit `_data/publications.yml` for topics and publication cards. Set `leading: true` to highlight representative work, and `self: true` on your author entry.
+- Put paper thumbnails in `images/`; WebP is recommended for faster loading. Always provide meaningful alternative text and intrinsic width/height.
+- Keep highlights concise: two points of roughly two lines each usually fit the card best.
 
 ### 6. Publish Your Homepage
 

@@ -26,9 +26,12 @@ ScholarPages 是一个增强版的学术主页模板，具有精美的样式和�
 - 🔄 **自动更新谷歌学术引用**：使用谷歌学术爬虫和 GitHub Actions 自动更新引用数据
 - 📊 **支持谷歌分析**：通过简单配置即可跟踪主页访问流量
 - 📱 **完全响应式**：自动适配不同屏幕尺寸和视口
-- 🎯 **简洁现代的设计**：美观简约的设计，完美适合学术个人主页
+- 🗂️ **结构化论文数据**：使用 YAML 管理论文、主题筛选、代表作高亮和紧凑的两点式摘要
+- 👥 **自适应作者列表**：超过一行自动折叠，展开过程平滑且不产生布局跳动
+- 📰 **紧凑新闻流**：日期 Badge 与无障碍展开动画让长时间线保持整洁
+- 🎯 **简洁现代的设计**：图片懒加载、WebP 示例，并支持系统“减少动态效果”设置
 - 🔍 **SEO 优化**：搜索引擎优化帮助搜索引擎更好地发现和排名您的内容
-- 🌐 **可配置页脚**：支持 ICP 备案号和自定义页脚文本
+- 🌐 **沉浸式页脚**：可配置背景图、玻璃质感 CTA、自动更新时间和可选 ICP 备案号
 
 ## 🎨 主题自定义
 
@@ -40,9 +43,9 @@ ScholarPages 提供了增强的样式，您可以轻松自定义：
 - **代码高亮**：行内代码的自定义背景和文本颜色（默认：深蓝色 #03228d）
 
 ### 页脚配置
-- 可选的 ICP 备案号（适用于中国网站）
-- 自定义页脚文本
-- 简洁紧凑的设计
+- 可配置背景图、标题与联系按钮
+- 自动显示最后更新时间
+- 可选 ICP 备案号和自定义文本
 
 ### 如何自定义
 
@@ -58,8 +61,13 @@ $theme-code-highlight-text  : #fff;              // 代码文本颜色
 在 `_config.yml` 中配置页脚：
 ```yaml
 footer:
-  icp_number       : "your-icp-number"  # 可选，适用于中国网站
-  custom_text      : "your custom text" # 可选
+  background_image  : "images/footer/earth-horizon.webp"
+  eyebrow           : "Keep exploring"
+  title             : "您的页脚主张"
+  cta_label         : "Get in touch"
+  show_last_updated : true
+  icp_number        : "" # 可选，适用于中国网站
+  custom_text       : "" # 可选
 ```
 
 详细的自定义指南请查看 [docs/THEME_CUSTOMIZATION.md](THEME_CUSTOMIZATION.md)。
@@ -112,7 +120,7 @@ baidu_site_verification  : ""
 author:
   name             : "您的名字"
   avatar           : "images/profile.png"
-  bio              : "您的大学"
+  bio              : "您的职位与机构"
   location         : "城市，国家"
   employer         : ""
   googlescholar    : "https://scholar.google.com/citations?user=YOUR_ID"
@@ -123,16 +131,27 @@ author:
 
 # 页脚配置
 footer:
-  icp_number       : ""  # 适用于中国网站
-  custom_text      : ""  # 可选的自定义页脚文本
+  background_image  : "images/footer/earth-horizon.webp"
+  title             : "您的页脚主张"
+  cta_label         : "Get in touch"
+  show_last_updated : true
+  icp_number        : ""  # 可选，适用于中国网站
+  custom_text       : ""  # 可选的自定义页脚文本
+
+# 新闻配置
+news:
+  visible_items     : 3
 ```
 
 ### 5. 添加您的内容
 
-编辑 `_pages/about.md` 添加您的主页内容：
-- 可以使用 HTML + Markdown 语法
-- 使用 `<span class='show_paper_citations' data='PAPER_ID'></span>` 显示论文引用数
-  - 从谷歌学术获取 PAPER_ID：点击论文后在 URL 中找到 `citation_for_view=XXXX`
+主页内容已拆分为职责清晰的文件：
+
+- 编辑 `_pages/includes/intro.md`、`honor.md` 和 `others.md` 管理叙述型内容。
+- 编辑 `_data/news.yml` 管理带日期的新闻，最新内容放在最前面。
+- 编辑 `_data/publications.yml` 管理论文主题和卡片；使用 `leading: true` 标记代表作，在自己的作者项上使用 `self: true`。
+- 论文缩略图放在 `images/` 中，推荐使用 WebP 以提升加载速度，并填写替代文本、宽度和高度。
+- 摘要建议保持两点，每点约两行，使卡片信息充实但不过长。
 
 ### 6. 发布您的主页
 
