@@ -1,0 +1,33 @@
+{% assign paper = include.paper %}
+<article class="paper-box{% if paper.leading %} paper-box--leading{% endif %}" data-paper-tags="{{ paper.tags | join: ' ' }}">
+  <div class="paper-box-image">
+    <div>
+      <div class="badge">{{ paper.badge }}</div>
+      <a href="{{ paper.url }}"><img src="{{ paper.image.src | relative_url }}" alt="{{ paper.image.alt | escape }}" width="{{ paper.image.width }}" height="{{ paper.image.height }}" loading="lazy" decoding="async"></a>
+    </div>
+    <ul class="paper-tags" aria-label="Research topics">
+      {% for tag in paper.tags %}
+      <li><button class="paper-tag" type="button" data-publication-filter="{{ tag }}">{{ site.data.publications.topics[tag] }}</button></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="paper-box-text">
+    <h3 class="paper-title"><a href="{{ paper.url }}">{{ paper.title }}</a></h3>
+    <div class="paper-authors-wrap">
+      <p class="paper-authors" id="paper-authors-{{ paper.id }}">{% for author in paper.authors %}<span{% unless author.self %} class="paper-authors__muted"{% endunless %}>{% if author.self %}<strong>{{ author.name }}</strong>{% else %}{{ author.name }}{% endif %}{% if author.marker %}<sup>{{ author.marker }}</sup>{% endif %}{% unless forloop.last %}, {% else %}.{% endunless %}</span>{% endfor %}</p>
+      <button class="paper-authors-toggle" type="button" aria-controls="paper-authors-{{ paper.id }}" aria-expanded="false" hidden><span class="paper-authors-toggle__label">Show all authors</span><span class="paper-authors-toggle__icon" aria-hidden="true"></span></button>
+    </div>
+    {% if paper.resources %}
+    <div class="paper-resources">
+      {% for resource in paper.resources %}
+      <a class="paper-resource{% if resource.image %} paper-resource--image{% endif %}" href="{{ resource.href }}">{% if resource.image %}<img src="{{ resource.image }}" alt="{{ resource.alt | default: resource.label | escape }}" loading="lazy" decoding="async">{% else %}{{ resource.label }}{% endif %}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <ul class="paper-highlights">
+      {% for highlight in paper.highlights %}
+      <li>{{ highlight }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</article>

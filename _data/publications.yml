@@ -1,0 +1,67 @@
+topics:
+  machine-learning: Machine Learning
+  natural-language-processing: Natural Language Processing
+  computer-vision: Computer Vision
+
+papers:
+  - id: example-leading-paper
+    title: "Example Leading Paper: A Clear and Descriptive Title"
+    url: "https://example.com/paper"
+    badge: Conference 2025
+    leading: true
+    image:
+      src: images/500x300.webp
+      alt: Placeholder preview for the leading paper
+      width: 500
+      height: 300
+    tags:
+      - machine-learning
+      - natural-language-processing
+    authors:
+      - name: First Author
+        marker: "*"
+      - name: Your Name
+        marker: "*"
+        self: true
+      - name: Coauthor A
+      - name: Coauthor B
+      - name: Coauthor C
+      - name: Coauthor D
+      - name: Coauthor E
+      - name: Senior Author
+        marker: "†"
+    resources:
+      - href: "https://example.com/paper"
+        label: Paper
+      - href: "https://example.com/code"
+        label: Code
+    highlights:
+      - >-
+        State the paper's central idea and what makes the proposed method distinct from prior work.
+      - >-
+        Summarize the main experimental result, practical impact, or resource released with the work.
+
+  - id: example-standard-paper
+    title: "Example Paper: A Second Research Contribution"
+    url: "https://example.com/another-paper"
+    badge: Journal 2024
+    image:
+      src: images/500x300.webp
+      alt: Placeholder preview for a standard paper
+      width: 500
+      height: 300
+    tags:
+      - computer-vision
+    authors:
+      - name: Your Name
+        self: true
+      - name: Collaborator One
+      - name: Collaborator Two
+    resources:
+      - href: "https://example.com/another-paper"
+        label: Paper
+    highlights:
+      - >-
+        Use the first point for the problem, motivation, and proposed approach.
+      - >-
+        Use the second point for evidence, results, and the broader takeaway.
